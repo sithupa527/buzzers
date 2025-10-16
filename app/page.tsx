@@ -30,7 +30,7 @@ export default function Home() {
                         <li className="tracking-[-.01em] border-b border-gray-700 pb-4">
                             <span className="font-bold text-red-300 block mb-1"> Wi-Fi Connection Failure (Primary)</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by one short beep.** (1000ms ON, 200ms OFF, 400ms ON)
+                        [cite_start]<span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by one short beep.** (1000ms ON, 200ms OFF, 400ms ON) [cite: 9]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
                                 [cite_start]Failed to connect to the primary Wi-Fi network after 20 attempts; now attempting the secondary network[cite: 9].
@@ -41,7 +41,7 @@ export default function Home() {
                         <li className="tracking-[-.01em] border-b border-gray-700 pb-4">
                             <span className="font-bold text-red-300 block mb-1"> Wi-Fi Connection Failure (Secondary)</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by two short beeps.** (1000ms ON, 200ms OFF, 400ms ON, 200ms OFF, 400ms ON)
+                        [cite_start]<span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by two short beeps.** (1000ms ON, 200ms OFF, 400ms ON, 200ms OFF, 400ms ON) [cite: 9]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
                                 Failed to connect to both primary and secondary Wi-Fi. [cite_start]Cannot connect to the MQTT broker or the internet[cite: 9].
@@ -52,7 +52,7 @@ export default function Home() {
                         <li className="tracking-[-.01em] border-b border-gray-700 pb-4">
                             <span className="font-bold text-red-300 block mb-1"> MQTT Connection Failure</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by three short, rapid beeps. Repeats after a 4-second pause.** (1000ms ON, 200ms OFF, [400ms ON, 400ms OFF] x3)
+                        <span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by three short, rapid beeps. [cite_start]Repeats after a 4-second pause.** (1000ms ON, 200ms OFF, [400ms ON, 400ms OFF] x3) [cite: 9]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
                                 [cite_start]Device is connected to Wi-Fi but cannot establish a connection with the MQTT broker, preventing all operational data transfer[cite: 9].
@@ -63,7 +63,7 @@ export default function Home() {
                         <li className="tracking-[-.01em]">
                             <span className="font-bold text-red-300 block mb-1"> NTP Time Sync Failure</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep, three short beeps, a pause, and one final short beep.** (1000ms ON, 200ms OFF, [400ms ON, 400ms OFF] x3, 1000ms OFF, 400ms ON)
+                        [cite_start]<span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep, three short beeps, a pause, and one final short beep.** (1000ms ON, 200ms OFF, [400ms ON, 400ms OFF] x3, 1000ms OFF, 400ms ON) [cite: 9]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
                                 Device cannot synchronize its internal clock with the NTP server, making accurate timestamps impossible. [cite_start]The device will not proceed[cite: 9].
@@ -85,10 +85,11 @@ export default function Home() {
                         <li className="tracking-[-.01em] border-b border-gray-700 pb-4">
                             <span className="font-bold text-green-300 block mb-1"> Good Weight (Target)</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **A single, very short beep.** (200ms ON)
+                        [cite_start]<span className="text-yellow-300 font-semibold">Pattern:</span> **A single, very short beep.** (200ms ON) [cite: 12]
                     </span>
+                            {/* FIX: Replaced "Controlled" with &quot;Controlled&quot; to resolve the ESLint error (react/no-unescaped-entities) */}
                             <p className="text-xs mt-1 text-gray-400">
-                                [cite_start]The measured weight is within the "Controlled" range ($controlled\_lower\_limit$ to $controlled\_upper\_limit$)[cite: 12].
+                                The measured weight is within the &quot;Controlled&quot; range ($controlled\_lower\_limit$ to $controlled\_upper\_limit$). [cite_start]This is the target weight[cite: 12].
                             </p>
                         </li>
 
@@ -96,7 +97,7 @@ export default function Home() {
                         <li className="tracking-[-.01em] border-b border-gray-700 pb-4">
                             <span className="font-bold text-yellow-300 block mb-1"> Underweight (Warning)</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by one short beep.** (1000ms ON, 200ms OFF, 200ms ON)
+                        [cite_start]<span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by one short beep.** (1000ms ON, 200ms OFF, 200ms ON) [cite: 12]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
                                 [cite_start]The weight is below the controlled minimum but still above the absolute specification minimum[cite: 12].
@@ -107,7 +108,7 @@ export default function Home() {
                         <li className="tracking-[-.01em] border-b border-gray-700 pb-4">
                             <span className="font-bold text-yellow-300 block mb-1"> Overweight (Warning)</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by two short beeps.** (1000ms ON, 200ms OFF, [200ms ON, 200ms OFF] x2)
+                        [cite_start]<span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by two short beeps.** (1000ms ON, 200ms OFF, [200ms ON, 200ms OFF] x2) [cite: 12]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
                                 [cite_start]The weight is above the controlled maximum but still below the absolute specification maximum[cite: 12].
@@ -118,7 +119,7 @@ export default function Home() {
                         <li className="tracking-[-.01em] border-b border-gray-700 pb-4">
                             <span className="font-bold text-red-300 block mb-1"> Underweight (Critical)</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by three short beeps.** (1000ms ON, 200ms OFF, [200ms ON, 200ms OFF] x3)
+                        [cite_start]<span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by three short beeps.** (1000ms ON, 200ms OFF, [200ms ON, 200ms OFF] x3) [cite: 12]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
                                 [cite_start]The weight is below the absolute minimum ($spec\_lower\_limit$)[cite: 12].
@@ -129,7 +130,7 @@ export default function Home() {
                         <li className="tracking-[-.01em]">
                             <span className="font-bold text-red-300 block mb-1"> Overweight (Critical)</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by four short beeps.** (1000ms ON, 200ms OFF, [200ms ON, 200ms OFF] x4)
+                        [cite_start]<span className="text-yellow-300 font-semibold">Pattern:</span> **One long beep followed by four short beeps.** (1000ms ON, 200ms OFF, [200ms ON, 200ms OFF] x4) [cite: 12]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
                                 [cite_start]The weight is above the absolute maximum ($spec\_upper\_limit$)[cite: 12].
@@ -151,10 +152,10 @@ export default function Home() {
                         <li className="tracking-[-.01em] border-b border-gray-700 pb-4">
                             <span className="font-bold text-blue-300 block mb-1"> System Startup Sequence</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **Three distinct, quick beeps during initialization.** (100ms ON/OFF x3)
+                        [cite_start]<span className="text-yellow-300 font-semibold">Pattern:</span> **Three distinct, quick beeps during initialization.** (100ms ON/OFF x3) [cite: 15]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
-                                [cite_start]Indicates successful progression through startup: Wi-Fi initialization, NTP configuration, and MQTT server setup[cite: 15].
+                                [cite_start]Indicates successful progression through startup stages: Wi-Fi initialization, NTP configuration, and MQTT server setup[cite: 15].
                             </p>
                         </li>
 
@@ -162,7 +163,7 @@ export default function Home() {
                         <li className="tracking-[-.01em] border-b border-gray-700 pb-4">
                             <span className="font-bold text-blue-300 block mb-1"> Measurement Reminder (Initial)</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **A single short beep.** (400ms ON)
+                        [cite_start]<span className="text-yellow-300 font-semibold">Pattern:</span> **A single short beep.** (400ms ON) [cite: 15]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
                                 [cite_start]First notification prompting the user to take a measurement after the configured sample time has elapsed without one[cite: 15].
@@ -173,7 +174,7 @@ export default function Home() {
                         <li className="tracking-[-.01em]">
                             <span className="font-bold text-blue-300 block mb-1"> Measurement Reminder (Snooze)</span>
                             <span className="text-sm">
-                        <span className="text-yellow-300 font-semibold">Pattern:</span> **Two short beeps. Repeats up to 3 times with a 5-second pause.** ([400ms ON, 400ms OFF] x2)
+                        <span className="text-yellow-300 font-semibold">Pattern:</span> **Two short beeps. [cite_start]Repeats up to 3 times with a 5-second pause.** ([400ms ON, 400ms OFF] x2) [cite: 15]
                     </span>
                             <p className="text-xs mt-1 text-gray-400">
                                 [cite_start]Follow-up notification because a weight measurement has still not been taken after the initial reminder[cite: 15].
